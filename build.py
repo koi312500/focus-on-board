@@ -13,5 +13,5 @@ for browser in ['chrome','firefox']:
             (dest/name).write_bytes(src.read_bytes())
             z.write(src,name)
 with zipfile.ZipFile(out/'Flight-Focus-source.zip','w',zipfile.ZIP_DEFLATED) as z:
-    for name in ['src/'+f for f in files]+['docs/boarding.png','.gitignore','chrome.json','firefox.json','build.py','test.cjs','README.md','smoke.py','test-bg.cjs','test-watch.cjs','fixture.py','float-test.py','schedule-test.py']:
+    for name in ['src/'+f for f in files]+['docs/arrival.png','.gitignore','chrome.json','firefox.json','build.py','test.cjs','README.md','smoke.py','test-bg.cjs','test-watch.cjs','fixture.py','float-test.py','schedule-test.py']:
         if (root/name).exists(): z.write(root/name,name)
