@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight Focus</title><link rel="stylesheet" href="style.css">
+<body>
+<header><img src="icon.png" width="28" height="28" alt="">Flight Focus<button id="mini">미니 창 ↗</button></header>
+<main hidden>
+<p id="outcome" hidden></p>
+<section id="connect">
+<button class="primary" id="link">항공편 연결하고 바로 시작</button>
+<p id="notice">실험 기능 · 한 편의 예정 시각, 고도, 지상 속도를 읽어 도착 무렵 조건에 따라 자동 종료합니다. FR24의 명시적 허용은 확인되지 않았습니다.</p>
+</section>
+<section id="active" hidden>
+<article><div class="row"><h1 id="name"></h1><span id="status"></span></div>
+<div id="clock">00:00:00</div>
+<div class="row"><span id="studyLabel">순집중 시간</span><span id="remain"></span></div>
+<progress id="progress" max="1" value="0"></progress>
+<div class="row"><span id="target"></span><span id="arrival"></span></div><div class="row" id="route"></div><div class="row" id="distance"  hidden></div></article>
+<button id="pause" hidden>🍱 기내식 먹기</button><p id="hint"></p><p id="motion" hidden></p>
+<button id="unlink">갱신 및 자동 종료 끄기</button>
+<div class="pair"><button id="map">지도 열기 ↗</button><button id="action" class="primary"></button></div>
+<button id="cancel">고정 해제</button>
+</section>
+<label class="switch"><input type="checkbox" id="overlay">지도 위에 타이머 표시</label>
+<details id="hooks"><summary>시작·종료 웹훅 <span id="enabled"></span></summary>
+<p id="destination"></p>
+<p>저장하면 집중 시작·종료 때만 이벤트, 시각, 경과 초를 지정한 주소로 보냅니다. Discord에는 항공편과 공항 코드, 지도 링크, 출발·도착 예정 정보, 순집중·기내식 시간과 거리를 보냅니다. 주소는 이 브라우저에 저장합니다.</p>
+<div class="pair" id="testRow" hidden><button id="testHook">테스트 한 건 보내기</button><a id="receipt" hidden target="_blank" rel="noopener noreferrer">메시지 열기 ↗</a></div>
+<p id="result" role="status"></p>
+<form id="hookForm">
+<label>HTTPS 웹훅 주소<input type="password" id="endpoint" placeholder="https://…" autocomplete="off" required></label>
+<div class="pair"><button class="primary">저장하고 켜기</button><button id="forget" type="button">끄고 삭제</button></div>
+</form></details>
+<p id="error" role="alert"></p>
+<details id="log"><summary id="count"></summary><ol></ol><button id="clear">기록 전체 삭제</button></details>
+<footer id="mode">항공편을 선택해 주세요.</footer>
+</main>
+<script src="core.js"></script><script src="ui.js"></script></body></html>

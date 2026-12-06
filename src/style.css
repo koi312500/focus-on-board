@@ -1,0 +1,52 @@
+*{box-sizing:border-box}body{width:366px;margin:0 auto;padding:16px 18px;color:#142f42;background:#f7f9fa;font:14px/1.5 system-ui,"Malgun Gothic",sans-serif}
+body.mini{width:100%;max-width:480px}header,.row,.pair,#editForm{display:flex;align-items:center;gap:10px}
+header{font:bold 18px system-ui;letter-spacing:-.5px;margin-bottom:16px}header button{margin-left:auto;font-size:12px;padding:6px 10px}
+h1{font-size:18px;margin:0 0 12px}label{display:block;font-size:13px;font-weight:600;margin-bottom:11px}
+.pair>*{flex:1;min-width:0}input,button{font:inherit;border:1px solid #ccd7dc;background:white;border-radius:9px;padding:9px;color:inherit}
+input{display:block;width:100%;margin-top:4px;font-size:14px;font-weight:400;min-width:0}
+button,summary{cursor:pointer;font-weight:650}button:hover{background:#e7f2ef}
+.primary{background:#096653;color:white;border:0;width:100%;padding:11px}.primary:hover{background:#085143}
+fieldset{border:1px solid #d9e3e7;border-radius:12px;margin:4px 0 14px;padding:10px 12px;background:white}
+legend{font-weight:bold;font-size:13px}fieldset label{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+fieldset input{width:76%;font-size:13px;padding:7px 3px}output{display:block;color:#096653;font-size:13px;margin-top:10px}
+article{padding:17px;background:linear-gradient(125deg,#122c44,#104552);border-radius:17px;color:#eaf6fa}
+.row{justify-content:space-between;font-size:12px}article h1{margin:0;overflow-wrap:anywhere;font-size:20px}
+#status{color:#92f2cf;white-space:nowrap}#clock{font:600 clamp(30px,12vw,48px)/1.5 system-ui;letter-spacing:1px;font-variant-numeric:tabular-nums}
+progress{width:100%;height:7px;accent-color:#6fe4be;margin:12px 0;background:#466373;border:none;border-radius:6px;overflow:hidden}
+progress::-webkit-progress-bar{background:#466373}progress::-webkit-progress-value{background:#6fe4be}
+details{margin-top:14px;padding-top:12px;border-top:1px solid #dae3e8;font-size:13px}
+p,footer{font-size:12px;color:#506577;margin:10px 0}footer{text-align:center;margin:14px 0 0}
+#error{color:#a63624}#error:empty{display:none}#zone{margin:0 0 6px}
+#cancel,#clear{border:0;background:transparent;color:#855341;font-size:12px;padding:6px 0}
+#editForm{align-items:end;margin-top:8px}#editForm label{flex:1;margin:0;min-width:0}
+ol{padding:0;list-style:none;max-height:160px;overflow:auto}li{margin:8px 0;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+#unlink{font-size:12px;margin-bottom:10px}
+#notice{margin:7px 0 14px}
+#hint{overflow-wrap:anywhere}
+#times{margin:0 0 14px;padding:0;border:0}
+#times fieldset{margin-top:10px}
+#setup h1{font-size:14px;margin:16px 0 10px;border-top:1px solid #dae3e8;padding-top:14px}
+
+#zoneBox{font-size:12px;color:#506577}
+#offset{padding:4px 8px;border:1px solid #ccd7dc;border-radius:6px;color:inherit;background:white}
+
+.switch{display:flex;align-items:center;gap:9px;margin:14px 0 0;padding:12px 0 0;border-top:1px solid #dae3e8;cursor:pointer}
+.switch input{width:17px;height:17px;margin:0;accent-color:#096653}
+#enabled{color:#096653;font-weight:500}
+#distance{border-top:1px solid #ffffff30;margin-top:12px;padding-top:10px;color:#abf3db;white-space:pre-wrap}
+#destination{overflow-wrap:anywhere;font-weight:600}
+#hookForm button{font-size:12px}
+
+#pause{width:100%;margin-top:10px;background:#fff4db;color:#745220;border:1px solid #ebd4a5}
+#pause.resting{background:#146555;color:white;border-color:#146555}
+#route{margin-top:7px;color:#b0f1df;font-size:15px;font-weight:650;white-space:pre-wrap}
+.tz{display:flex;align-items:center;justify-content:space-between;margin:12px 0 0;font-size:12px}
+#zone{max-width:74%;border:1px solid #ccd7dc;border-radius:7px;padding:5px;background:white;color:inherit}
+#receipt{color:#096653;font-weight:600;text-align:center}
+#result{font-weight:650;overflow-wrap:anywhere}
+#testRow button{font-size:12px}
+button:disabled{opacity:.55;cursor:default}
+
+#outcome{border-radius:10px;background:#e0f2eb;color:#095444;padding:10px;font-weight:650}
+#distance{font-size:11px;letter-spacing:-.15px}

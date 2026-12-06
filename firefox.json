@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Flight Focus",
+  "version": "1.9.8",
+  "description": "직접 선택한 항공편과 함께 집중하는 로컬 타이머",
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": "icon.png"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "scripts": [
+      "core.js",
+      "ticket.js",
+      "bg.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "flight-focus@local.invalid",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ],
+        "optional": [
+          "technicalAndInteraction",
+          "websiteContent",
+          "browsingActivity"
+        ]
+      }
+    }
+  },
+  "optional_host_permissions": [
+    "https://*/*"
+  ]
+}
