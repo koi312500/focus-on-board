@@ -1,4 +1,4 @@
-# Flight Focus ✈️
+# Focus On Board ✈️
 
 **“이 비행기가 제주도에 도착할 때까지만 집중해 보자.”**
 
@@ -6,7 +6,7 @@ Flightradar24에서 지금 제주도로 날아가고 있는 비행기를 한 대
 
 ![김포에서 제주까지 451 km 비행을 마치고 실제 도착 시각이 표시된 Discord 카드](docs/arrival.png)
 
-Flight Focus는 Flightradar24와 제휴하지 않은 개인 프로젝트입니다.
+Focus On Board는 Flightradar24와 제휴하지 않은 개인 프로젝트입니다.
 
 ## 주요 기능
 
@@ -18,17 +18,17 @@ Flight Focus는 Flightradar24와 제휴하지 않은 개인 프로젝트입니�
 
 ## 시작하기 전에
 
-Flight Focus는 Flightradar24 화면의 비행 정보를 읽습니다. **지도 탭과 항공편 상세 패널은 열어 둔 채로** 다른 창에서 작업하세요.
+Focus On Board는 Flightradar24 화면의 비행 정보를 읽습니다. **지도 탭과 항공편 상세 패널은 열어 둔 채로** 다른 창에서 작업하세요.
 
 무료 이용 중에는 시간 제한으로 지도 갱신이 멈출 수 있습니다. 장시간 이용하려면 [Flightradar24 요금제](https://www.flightradar24.com/premium)의 **Remove timeout** 항목을 확인하세요.
 
 ## 설치하기
 
-[최신 릴리스](https://github.com/koi312500/flight-focus/releases/latest)에서 브라우저에 맞는 ZIP 파일을 받으세요.
+[최신 릴리스](https://github.com/koi312500/focus-on-board/releases/latest)에서 브라우저에 맞는 ZIP 파일을 받으세요.
 
 ### Chrome
 
-1. `Flight-Focus-chrome.zip`의 압축을 풀고 폴더를 보관하세요.
+1. `Focus-On-Board-chrome.zip`의 압축을 풀고 폴더를 보관하세요.
 2. 주소창에 `chrome://extensions`를 입력하고 **개발자 모드**를 켜세요.
 3. **압축해제된 확장 프로그램을 로드합니다**를 누르고 `manifest.json`이 보이는 폴더를 선택하세요.
 
@@ -36,14 +36,14 @@ Flight Focus는 Flightradar24 화면의 비행 정보를 읽습니다. **지도 
 
 ### Firefox (재시작 전까지 임시 설치)
 
-1. `Flight-Focus-firefox.zip`을 다운로드하세요.
+1. `Focus-On-Board-firefox.zip`을 다운로드하세요.
 2. 주소창에 `about:debugging#/runtime/this-firefox`를 입력하세요.
 3. **임시 부가 기능 로드**를 누르고 다운로드한 ZIP 파일을 선택하세요.
 
 ## 집중하기
 
 1. [Flightradar24 지도](https://www.flightradar24.com/)에서 항공편 한 대를 선택하세요. 출발 전부터 시작해도 됩니다.
-2. Flight Focus 아이콘을 누르고 **항공편 연결하고 바로 시작**을 선택하세요.
+2. Focus On Board 아이콘을 누르고 **항공편 연결하고 바로 시작**을 선택하세요.
 3. 타이머를 따로 띄우려면 **지도 위에 타이머 표시**를 켜거나 **미니 창**을 여세요.
 4. 잠깐 쉴 때는 **기내식 먹기**, 돌아오면 **집중 재개**를 누르세요.
 5. 착륙 전에 마치려면 **집중 종료**를 누르세요. 지난 기록은 **내 집중 기록**에서 확인하세요.
@@ -51,7 +51,7 @@ Flight Focus는 Flightradar24 화면의 비행 정보를 읽습니다. **지도 
 ## Discord Webhook 연동
 
 1. 알림을 받을 채널의 웹훅 URL을 복사하세요.
-2. Flight Focus에서 **시작·종료 웹훅**을 펼치고 주소를 붙여 넣은 뒤 **저장하고 켜기**를 누르세요.
+2. Focus On Board에서 **시작·종료 웹훅**을 펼치고 주소를 붙여 넣은 뒤 **저장하고 켜기**를 누르세요.
 3. **테스트 한 건 보내기**를 눌러 채널에 메시지가 도착하는지 확인하세요.
 
 <img src="docs/discord.png" width="604" alt="김포에서 제주로 가는 FF024의 집중 시작 알림과 착륙 후 기록. 순집중 42분, 기내식 5분, 이동 거리 313 km">

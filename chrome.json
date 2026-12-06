@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Flight Focus",
-  "version": "1.0.1",
+  "name": "Focus On Board",
+  "version": "1.0.2",
   "description": "직접 선택한 항공편과 함께 집중하는 로컬 타이머",
   "icons": {
     "128": "icon.png"

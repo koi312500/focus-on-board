@@ -33,9 +33,9 @@ async function ticketImage(s,event){
   }
   g.restore()
   g.fillStyle=mint;g.fillRect(0,0,1080,7)
-  text('FLIGHT  FOCUS',48,62,25,mint,'left',700)
-  line(266,40,266,65,'#547381')
-  text(s.flight,292,63,30,ink,'left',700,320)
+  text('FOCUS  ON  BOARD',48,62,25,mint,'left',700)
+  line(324,40,324,65,'#547381')
+  text(s.flight,350,63,30,ink,'left',700,320)
   text(event==='stop'?(s.landed?'LANDED':'EARLY  EXIT'):'FOCUS  SESSION',1032,61,22,soft,'right',600)
   line(48,92,1032,92,'#ffffff26')
   const arrived=event==='stop' && s.landed===true

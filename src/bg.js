@@ -28,14 +28,14 @@ function discordBody(event,at,s){
   const km=n=>Number.isFinite(n)?n.toLocaleString('en-US')+' km':'확인 불가'
   const flight=flightAt(s.map)
   const embed={
-    author:{name:'Flight Focus  /  '+(test?'연결 확인':start?'BOARDING':s.landed?'ARRIVAL':'EARLY EXIT')},
+    author:{name:'Focus On Board  /  '+(test?'연결 확인':start?'BOARDING':s.landed?'ARRIVAL':'EARLY EXIT')},
     color:test?0x7289da:start?0x29b8a5:s.landed?0xf3b561:0xf07b63,
     title:test?'✈  Discord 연결 테스트':(start?'✈  집중 시작':s.landed?'🛬  착륙했어요!!':'🪂  긴급 탈출 선언!!')+'  ·  '+s.flight,
     timestamp:new Date(at).toISOString(),
-    footer:{text:test?'실제 집중 기록에는 포함되지 않습니다.':'Flight Focus  •  '+(start?'집중 세션':s.landed?(s.watch?.stopReason==='altitude'?'고도 0 연속 확인':'지상 속도 0 연속 확인'):'직접 종료')}
+    footer:{text:test?'실제 집중 기록에는 포함되지 않습니다.':'Focus On Board  •  '+(start?'집중 세션':s.landed?(s.watch?.stopReason==='altitude'?'고도 0 연속 확인':'지상 속도 0 연속 확인'):'직접 종료')}
   }
   if(test){
-    embed.description='이 메시지가 보이면 Flight Focus 웹훅이 정상적으로 연결된 것입니다.'
+    embed.description='이 메시지가 보이면 Focus On Board 웹훅이 정상적으로 연결된 것입니다.'
   }else{
     if(flight){
       embed.url=flight.url
@@ -67,7 +67,7 @@ function discordBody(event,at,s){
       delete embed.timestamp
     }
   }
-  return {username:'Flight Focus',embeds:[embed],allowed_mentions:{parse:[]}}
+  return {username:'Focus On Board',embeds:[embed],allowed_mentions:{parse:[]}}
 }
 async function postEvent(u,event,at,s){
   const discord=isDiscord(u)
@@ -78,11 +78,11 @@ async function postEvent(u,event,at,s){
   if(discord && !['test'].includes(event) && typeof OffscreenCanvas!=='undefined'){
     try{
       const blob=await ticketImage(s,event)
-      const file='flight-focus.png'
+      const file='focus-on-board.png'
       const form=new FormData()
       const card=structuredClone(payload)
       card.embeds[0].image={url:'attachment://'+file}
-      card.attachments=[{id:0,filename:file,description:'Flight Focus '+s.flight+' · '+(s.route?.join(' → ')||'노선 미확인')}]
+      card.attachments=[{id:0,filename:file,description:'Focus On Board '+s.flight+' · '+(s.route?.join(' → ')||'노선 미확인')}]
       form.append('payload_json',JSON.stringify(card))
       form.append('files[0]',blob,file)
       body=form
