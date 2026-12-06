@@ -31,6 +31,22 @@ test('JJA141 scheduled panel uses destination offset, then live data without a s
  assert.equal(s.flown,20)
 })
 const {sample,identity}=require('./src/reader.js')
+test('arrival clocks require an explicit label or a paired actual row',()=>{
+ const read=t=>sample('FF024\nGMP\nCJU\nSCHEDULED 8:25 PM\nSCHEDULED 9:40 PM\n'+t,'FF024')
+ for(const label of ['ACTUAL ARRIVAL','ATA','실제 도착','Actual time of arrival']){
+   const result=read('ACTUAL 8:25 PM\n'+label+' 9:37 PM')
+   assert.equal(result.actualArrival,'9:37 PM')
+   assert.equal(result.schedule,undefined)
+ }
+ const pair=read('ACTUAL 8:25 PM\nACTUAL 9:37 PM')
+ assert.equal(pair.actual,'8:25 PM')
+ assert.equal(pair.actualArrival,'9:37 PM')
+ assert.equal(read('ACTUAL 8:25 PM\nESTIMATED 9:40 PM').actualArrival,undefined)
+ assert.equal(read('ACTUAL 8:25 PM').actualArrival,undefined)
+ const s={}
+ require('./src/core.js').applyTiming(s,pair,Date.now())
+ assert.equal(s.actualArrival,'9:37 PM')
+})
 test('KAL1314 abbreviated barometric altitude, not vertical speed or locked GPS',()=>{
  const read=x=>sample('KAL1314\nBAROMETRIC ALT.\n'+x+'\nVERTICAL SPEED\n-1,088 fpm\nGPS ALTITUDE\n🔒\nTRACK\n315°\nGROUND SPEED\n231 kts','KAL1314')
  assert.equal(read('5,400 ft').altitude,5400)

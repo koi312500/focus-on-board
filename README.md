@@ -1,6 +1,6 @@
 # Flight Focus ✈️
 
-![김포에서 제주까지 451 km 비행을 마친 Discord 도착 카드](docs/arrival.png)
+![김포에서 제주까지 451 km 비행을 마치고 실제 도착 시각이 표시된 Discord 카드](docs/arrival.png)
 
 Flight Focus는 Flightradar24와 제휴하지 않은 개인 프로젝트입니다.
 

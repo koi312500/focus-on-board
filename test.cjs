@@ -23,6 +23,15 @@ test('only a confirmed arrival displays zero remaining without changing measured
  a.deepEqual(labels.slice(-6),['FLOWN','451 km','REMAINING','0 km','TOTAL','451 km'])
  a.equal(points.pop(),748)
  a.equal(globalThis.ffTime.distanceSinceStart(flight),10)
+ labels.length=0
+ await env.ticketImage({...flight,actualArrival:'9:37 PM',screenEta:'9:40 PM'},'stop')
+ a.ok(labels.includes('ACTUAL ARRIVAL') && labels.includes('9:37 PM') && !labels.includes('9:40 PM'))
+ labels.length=0
+ await env.ticketImage({...flight,detectedAt:Date.UTC(2026,11,6,15,2),offsets:[540,540],screenEta:'9:40 PM'},'stop')
+ a.ok(labels.includes('LANDING DETECTED') && labels.includes('00:02 UTC+09:00') && !labels.includes('9:40 PM'))
+ labels.length=0
+ await env.ticketImage({...flight,detectedAt:Date.UTC(2026,11,6,15,2)},'stop')
+ a.ok(labels.includes('15:02 UTC'))
  await env.ticketImage({...flight,landed:false},'stop')
  a.equal(labels.at(-3),'1 km')
  a.ok(points.pop()<748)

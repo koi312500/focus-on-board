@@ -228,7 +228,7 @@ async function handle(msg) {
         const {endpoint}=await api.storage.local.get('endpoint')
         const u=hookURL(endpoint)
         if(u.hostname!==next.hookHost || !await api.permissions.contains(hookPermission(u)))throw Error()
-        next.hookReceipt=await postEvent(u,msg.type,at,{...s,landed:msg.auto===true})
+        next.hookReceipt=await postEvent(u,msg.type,at,{...s,landed:msg.auto===true,detectedAt:msg.auto?s.timeChanged??at:null})
         next.hookStatus=(start?'시작':'종료')+' 전송 완료'
       }catch(e){
         delete next.hookReceipt

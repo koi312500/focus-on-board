@@ -89,12 +89,18 @@
     if(route)travel.route=route
     let actual=find('ACTUAL DEPARTURE|ACTUAL TIME OF DEPARTURE|ATD|실제 출발(?: 시각| 시간)?')
     const schedule=find('SCHEDULED')
-    if(!actual.length && (eta || travel.remaining!=null || schedule.length===2))actual=find('ACTUAL')
+    const arrivals=find('ACTUAL ARRIVAL|ACTUAL TIME OF ARRIVAL|ATA|실제 도착(?: 시각| 시간)?')
+    const row=find('ACTUAL')
+    if(arrivals.length===1)travel.actualArrival=arrivals[0]
+    if(!actual.length && !arrivals.length && !times.length && schedule.length===2 && row.length===2){
+      actual=[row[0]]
+      travel.actualArrival=row[1]
+    }else if(!actual.length && (eta || travel.remaining!=null || schedule.length===2))actual=row
     if(schedule.length===2){
       const offsets=[...body.matchAll(/\(\s*(?:UTC|GMT)\s*([+\-−])\s*(\d{1,2}):([0-5]\d)\s*\)/g)]
         .map(([,sign,h,m])=>(sign==='+'?1:-1)*(Number(h)*60+Number(m)))
       if(offsets.length===2 && offsets.every(x=>Math.abs(x)<=840))travel.offsets=offsets
-      if(!actual.length && !eta && travel.remaining==null){
+      if(!actual.length && !arrivals.length && !eta && travel.remaining==null){
         travel.schedule=schedule
         const distances=[...body.matchAll(/(\d+(?:,\d{3})*(?:\.\d+)?)\s*KM\s*,?\s*N\/A\b/g)]
         if(distances.length===2 && !lostSignal(body)){
@@ -215,7 +221,7 @@
         const eta=data?.eta||'', etd=data?.etd||''
         // Send unchanged zeros too. A blank field must reset a pending stop.
         const speed=data?.speed??null
-        const r=await api.runtime.sendMessage({type:'reading',token,etd,eta,schedule:data?.schedule,offsets:data?.offsets,speed,altitude:data?.altitude??null,route:data?.route,actual:data?.actual,remaining:data?.remaining,flown:data?.flown,left:data?.left})
+        const r=await api.runtime.sendMessage({type:'reading',token,etd,eta,schedule:data?.schedule,offsets:data?.offsets,speed,altitude:data?.altitude??null,route:data?.route,actual:data?.actual,actualArrival:data?.actualArrival,remaining:data?.remaining,flown:data?.flown,left:data?.left})
         if(r?.error || !r?.state?.session)cleanup()
         else deadline=r.state.session.eta
       }catch{leave()}finally{busy=false;if(!closed)schedule()}

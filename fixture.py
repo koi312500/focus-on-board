@@ -53,6 +53,8 @@ async function offlineReceiver(url,opts){
  return {ok:true,json:async()=>({id:'123456789012345678',channel_id:'223456789012345678',guild_id:'323456789012345678'})}
 }
 """)
+expectation = "s.actualArrival !== '9:37 PM'" if chrome else "!s.detectedAt || s.actualArrival"
+patch('ticket.js','  const c=new OffscreenCanvas',f'  if(s.landed && ({expectation}))throw Error()\n  const c=new OffscreenCanvas')
 with zipfile.ZipFile(folder.with_suffix('.zip'),'w') as z:
     for p in folder.iterdir():z.write(p,p.name)
 d=launch()
@@ -135,6 +137,8 @@ try:
     reading=reading.replace(' · ',r'\n')
     update(f"document.querySelector('#phase').innerText='{reading}';document.querySelector('#journey').innerText='4,690 km, 05:55 ago 12 km, in 00:02';document.querySelector('#time').innerText='ETA {times[1]}'")
     wait.until(lambda _: '재확인 중' in label('motion'))
+    if chrome:
+        update("document.querySelector('#time').innerText='ACTUAL ARRIVAL 9:37 PM'")
     assert times[1] in label('arrival')
     assert label('status')=='집중 중'
     assert '3초' in label('mode')

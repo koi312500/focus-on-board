@@ -32,6 +32,10 @@ function applyTiming(s,msg,now){
   if(scheduled)s.scheduledDeparture=msg.schedule[0]
   if(msg.offsets?.length===2 && msg.offsets.every(n=>Number.isInteger(n)&&Math.abs(n)<=840))s.offsets=msg.offsets
   if(Array.isArray(msg.route) && msg.route.length===2 && msg.route.every(x=>/^[A-Z]{3}$/.test(x)))s.route=msg.route
+  if(msg.actualArrival){
+    s.actualArrival=msg.actualArrival.slice(0,32)
+    s.isScheduled=false
+  }
   if(msg.actual)s.actual=msg.actual.slice(0,32)
   if(Number.isInteger(msg.remaining) && msg.remaining>=0 && msg.remaining<=1440){
     // The map rounds the countdown to minutes. Do not add 30s on every poll.
